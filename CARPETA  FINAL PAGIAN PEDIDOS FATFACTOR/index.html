@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FattFactory - Repostería Artesanal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        @keyframes carousel {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        @keyframes celebration {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+            100% { transform: scale(1) rotate(360deg); opacity: 1; }
+        }
+        
+        .cookie-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .cookie-float:nth-child(2) { animation-delay: -2s; }
+        .cookie-float:nth-child(3) { animation-delay: -4s; }
+        
+        .sparkle {
+            animation: sparkle 3s ease-in-out infinite;
+        }
+        
+        .carousel {
+            animation: slide 20s linear infinite;
+        }
+        
+        .carousel-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .carousel-track {
+            display: inline-flex;
+            animation: carousel 20s linear infinite;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 25%, #ff9a9e 50%, #fecfef 75%, #fff9c4 100%);
+            min-height: 100vh;
+        }
+        
+        .form-container {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .celebration-modal {
+            animation: celebration 0.8s ease-out;
+        }
+        
+        .fun-font {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+    </style>
+</head>
+<body class="gradient-bg relative overflow-x-hidden">
+    <!-- Galletas flotantes decorativas -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="cookie-float absolute top-20 left-10 text-6xl opacity-20">🍪</div>
+        <div class="cookie-float absolute top-40 right-20 text-4xl opacity-15">🧁</div>
+        <div class="cookie-float absolute bottom-32 left-1/4 text-5xl opacity-10">🍰</div>
+        <div class="cookie-float absolute top-60 right-1/3 text-3xl opacity-20">🍪</div>
+        <div class="cookie-float absolute bottom-20 right-10 text-4xl opacity-15">🧁</div>
+    </div>
+
+    <div class="relative z-10 min-h-screen px-4 py-8">
+        <!-- Espacio para el logo -->
+        <div class="w-full max-w-4xl mx-auto mb-8 text-center">
+            <div class="bg-yellow-400 bg-opacity-90 rounded-2xl p-8 border border-yellow-300 shadow-lg">
+                <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg">
+                    <img src="imagenes/FAT FACTORY-02.png" alt="FattFactory Logo" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Logo no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-fuchsia-400 to-yellow-300 rounded-full flex items-center justify-center border-4 border-white shadow-lg\'><span class=\'text-white text-lg font-bold\'>LOGO</span></div>';">
+                </div>
+                <h1 class="text-3xl font-bold text-fuchsia-600 mt-4">FattFactory</h1>
+                <p class="text-fuchsia-500 text-sm mt-2">Repostería Artesanal</p>
+            </div>
+        </div>
+
+        <!-- Carrusel de imágenes -->
+        <div class="w-full max-w-4xl mx-auto mb-8">
+            <div class="form-container rounded-3xl p-8 shadow-2xl">
+                <h3 class="text-xl font-bold text-center text-fuchsia-700 mb-6">🎠 Nuestros Productos</h3>
+                <div class="carousel-container h-32 rounded-xl overflow-hidden shadow-lg">
+                    <div class="carousel-track h-full">
+                        <!-- Espacio para imágenes del carrusel -->
+                        <div class="w-48 h-full flex-shrink-0 mx-2">
+                            <img src="imagenes/fotos galletas-01.jpg" alt="Producto 1" class="w-full h-full object-cover rounded-lg" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-pink-300 to-yellow-300 rounded-lg flex items-center justify-center text-4xl\'>🍪</div>';">
+                        </div>
+                        <div class="w-48 h-full flex-shrink-0 mx-2">
+                            <img src="imagenes/rol-1.jpg" alt="Producto 2" class="w-full h-full object-cover rounded-lg" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-purple-300 to-pink-300 rounded-lg flex items-center justify-center text-4xl\'>🧁</div>';">
+                        </div>
+                        <div class="w-48 h-full flex-shrink-0 mx-2">
+                            <img src="imagenes/fotos galletas-02.jpg" alt="Producto 3" class="w-full h-full object-cover rounded-lg" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-yellow-300 to-orange-300 rounded-lg flex items-center justify-center text-4xl\'>🥐</div>';">
+                        </div>
+                        <div class="w-48 h-full flex-shrink-0 mx-2">
+                            <img src="imagenes/roles-3.jpg" alt="Producto 4" class="w-full h-full object-cover rounded-lg" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-green-300 to-blue-300 rounded-lg flex items-center justify-center text-4xl\'>🍰</div>';">
+                        </div>
+                        <div class="w-48 h-full flex-shrink-0 mx-2">
+                            <img src="imagenes/fotos galletas-03.jpg" alt="Producto 5" class="w-full h-full object-cover rounded-lg" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-red-300 to-pink-300 rounded-lg flex items-center justify-center text-4xl\'>🍫</div>';">
+                        </div>
+                        <!-- Duplicar las imágenes para efecto infinito -->
+                        <div class="w-48 h-full flex-shrink-0 mx-2">
+                            <img src="imagenes/roles-4.jpg" alt="Producto 1" class="w-full h-full object-cover rounded-lg" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-pink-300 to-yellow-300 rounded-lg flex items-center justify-center text-4xl\'>🍪</div>';">
+                        </div>
+                        <div class="w-48 h-full flex-shrink-0 mx-2">
+                            <img src="imagenes/fotos galletas-05.jpg" alt="Producto 2" class="w-full h-full object-cover rounded-lg" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-purple-300 to-pink-300 rounded-lg flex items-center justify-center text-4xl\'>🧁</div>';">
+                        </div>
+                        <div class="w-48 h-full flex-shrink-0 mx-2">
+                            <img src="imagenes/roles-5.jpg" alt="Producto 3" class="w-full h-full object-cover rounded-lg" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-yellow-300 to-orange-300 rounded-lg flex items-center justify-center text-4xl\'>🥐</div>';">
+                        </div>
+                        <div class="w-48 h-full flex-shrink-0 mx-2">
+                            <img src="imagenes/fotos galletas-06.jpg" alt="Producto 4" class="w-full h-full object-cover rounded-lg" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-green-300 to-blue-300 rounded-lg flex items-center justify-center text-4xl\'>🍰</div>';">
+                        </div>
+                        <div class="w-48 h-full flex-shrink-0 mx-2">
+                            <img src="imagenes/roles-9.jpg alt="Producto 5" class="w-full h-full object-cover rounded-lg" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-red-300 to-pink-300 rounded-lg flex items-center justify-center text-4xl\'>🍫</div>';">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de datos del cliente -->
+        <div class="w-full max-w-4xl mx-auto mb-8">
+            <div class="form-container rounded-3xl p-8 shadow-2xl">
+                <h2 class="text-2xl font-bold text-center text-fuchsia-700 mb-6 flex items-center justify-center gap-2">
+                    👤 Datos del Cliente
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-fuchsia-700 font-semibold mb-2">Nombre completo *</label>
+                        <input type="text" id="nombreCliente" required class="w-full px-4 py-3 rounded-xl border-2 border-fuchsia-200 focus:border-fuchsia-500 focus:outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-fuchsia-700 font-semibold mb-2">Teléfono *</label>
+                        <input type="tel" id="telefonoCliente" required class="w-full px-4 py-3 rounded-xl border-2 border-fuchsia-200 focus:border-fuchsia-500 focus:outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-fuchsia-700 font-semibold mb-2">Correo electrónico *</label>
+                        <input type="email" id="emailCliente" required class="w-full px-4 py-3 rounded-xl border-2 border-fuchsia-200 focus:border-fuchsia-500 focus:outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-fuchsia-700 font-semibold mb-2">Fecha y hora de retiro *</label>
+                        <input type="datetime-local" id="fechaEntrega" required class="w-full px-4 py-3 rounded-xl border-2 border-fuchsia-200 focus:border-fuchsia-500 focus:outline-none">
+                        <p class="text-xs text-fuchsia-500 mt-1">Mínimo 24 horas de anticipación</p>
+                    </div>
+                    
+                    <div class="md:col-span-2">
+                        <label class="block text-fuchsia-700 font-semibold mb-2">Comentarios adicionales</label>
+                        <textarea id="comentarios" rows="3" placeholder="Alguna indicación especial, alergias, etc." class="w-full px-4 py-3 rounded-xl border-2 border-fuchsia-200 focus:border-fuchsia-500 focus:outline-none"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CookieBox -->
+        <div class="w-full max-w-4xl mx-auto mb-8">
+            <div class="form-container rounded-3xl p-8 shadow-2xl">
+                <h3 class="text-xl font-bold text-center text-fuchsia-700 mb-6">📦 CookieBox Especial</h3>
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <div class="flex items-center gap-4">
+                        <input type="checkbox" id="cookieBox" class="w-6 h-6 text-fuchsia-600 rounded">
+                        <label for="cookieBox" class="text-lg font-semibold text-fuchsia-700">Seleccionar CookieBox</label>
+                    </div>
+                    <div class="w-32 h-32 rounded-xl overflow-hidden shadow-lg">
+                        <img src="imagenes/fotos galletas-04.jpg" alt="CookieBox FattFactory" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-yellow-300 to-fuchsia-300 rounded-xl flex items-center justify-center text-4xl\'>📦🍪</div>';">
+                    </div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-fuchsia-600">$23.400 ARS</p>
+                        <div class="mt-2">
+                            <label class="block text-sm text-fuchsia-600 mb-1">Cantidad:</label>
+                            <input type="number" id="cookieBoxQty" min="0" value="0" class="w-20 px-2 py-1 rounded border-2 border-fuchsia-200 text-center">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cookies Individuales -->
+        <div class="w-full max-w-4xl mx-auto mb-8">
+            <div class="form-container rounded-3xl p-8 shadow-2xl">
+                <h3 class="text-xl font-bold text-center text-fuchsia-700 mb-6">🍪 Cookies Individuales</h3>
+                <p class="text-center text-sm text-fuchsia-500 mb-4">⏰ Pedidos con mínimo 24 horas de anticipación</p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Chips de chocolate clásica -->
+                    <div class="bg-white bg-opacity-50 rounded-xl p-4 text-center">
+                        <div class="text-sm font-bold text-fuchsia-600 mb-2">$3.500 ARS</div>
+                        <div class="text-4xl mb-3">🍪</div>
+                        <h4 class="font-semibold text-fuchsia-700 mb-2">Chips de Chocolate Clásica</h4>
+                        <div class="flex items-center justify-center gap-2">
+                            <input type="checkbox" class="cookie-select" data-price="3500" data-name="Chips de Chocolate Clásica">
+                            <input type="number" class="cookie-qty w-16 px-2 py-1 rounded border text-center" min="0" value="0">
+                        </div>
+                    </div>
+
+                    <!-- Chips y Oreo -->
+                    <div class="bg-white bg-opacity-50 rounded-xl p-4 text-center">
+                        <div class="text-sm font-bold text-fuchsia-600 mb-2">$3.500 ARS</div>
+                        <div class="text-4xl mb-3">🍪</div>
+                        <h4 class="font-semibold text-fuchsia-700 mb-2">Chips y Oreo</h4>
+                        <div class="flex items-center justify-center gap-2">
+                            <input type="checkbox" class="cookie-select" data-price="3500" data-name="Chips y Oreo">
+                            <input type="number" class="cookie-qty w-16 px-2 py-1 rounded border text-center" min="0" value="0">
+                        </div>
+                    </div>
+
+                    <!-- Hershey's y Nutella -->
+                    <div class="bg-white bg-opacity-50 rounded-xl p-4 text-center">
+                        <div class="text-sm font-bold text-fuchsia-600 mb-2">$4.500 ARS</div>
+                        <div class="text-4xl mb-3">🍫</div>
+                        <h4 class="font-semibold text-fuchsia-700 mb-2">Hershey's y Nutella</h4>
+                        <div class="flex items-center justify-center gap-2">
+                            <input type="checkbox" class="cookie-select" data-price="4500" data-name="Hershey's y Nutella">
+                            <input type="number" class="cookie-qty w-16 px-2 py-1 rounded border text-center" min="0" value="0">
+                        </div>
+                    </div>
+
+                    <!-- S'more Cookie -->
+                    <div class="bg-white bg-opacity-50 rounded-xl p-4 text-center">
+                        <div class="text-sm font-bold text-fuchsia-600 mb-2">$4.500 ARS</div>
+                        <div class="text-4xl mb-3">🔥</div>
+                        <h4 class="font-semibold text-fuchsia-700 mb-2">S'more Cookie</h4>
+                        <div class="flex items-center justify-center gap-2">
+                            <input type="checkbox" class="cookie-select" data-price="4500" data-name="S'more Cookie">
+                            <input type="number" class="cookie-qty w-16 px-2 py-1 rounded border text-center" min="0" value="0">
+                        </div>
+                    </div>
+
+                    <!-- Dark Chocolate -->
+                    <div class="bg-white bg-opacity-50 rounded-xl p-4 text-center">
+                        <div class="text-sm font-bold text-fuchsia-600 mb-2">$4.500 ARS</div>
+                        <div class="text-4xl mb-3">🍫</div>
+                        <h4 class="font-semibold text-fuchsia-700 mb-2">Dark Chocolate</h4>
+                        <div class="flex items-center justify-center gap-2">
+                            <input type="checkbox" class="cookie-select" data-price="4500" data-name="Dark Chocolate">
+                            <input type="number" class="cookie-qty w-16 px-2 py-1 rounded border text-center" min="0" value="0">
+                        </div>
+                    </div>
+
+                    <!-- Red Velvet -->
+                    <div class="bg-white bg-opacity-50 rounded-xl p-4 text-center">
+                        <div class="text-sm font-bold text-fuchsia-600 mb-2">$4.500 ARS</div>
+                        <div class="text-4xl mb-3">❤️</div>
+                        <h4 class="font-semibold text-fuchsia-700 mb-2">Red Velvet</h4>
+                        <div class="flex items-center justify-center gap-2">
+                            <input type="checkbox" class="cookie-select" data-price="4500" data-name="Red Velvet">
+                            <input type="number" class="cookie-qty w-16 px-2 py-1 rounded border text-center" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roles de Canela -->
+        <div class="w-full max-w-4xl mx-auto mb-8">
+            <div class="form-container rounded-3xl p-8 shadow-2xl">
+                <h3 class="text-xl font-bold text-center text-fuchsia-700 mb-6">🥐 Roles de Canela</h3>
+                <p class="text-center text-sm text-fuchsia-500 mb-4">⏰ Pedidos con mínimo 24 horas de anticipación</p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rol de Canela Clásico -->
+                    <div class="bg-white bg-opacity-50 rounded-xl p-4 text-center">
+                        <div class="text-sm font-bold text-fuchsia-600 mb-2">$4.000 ARS</div>
+                        <div class="w-20 h-20 mx-auto rounded-lg overflow-hidden shadow-md mb-3">
+                            <img src="imagenes/rol-1.jpg" alt="Rol de Canela Clásico" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-amber-300 to-orange-300 rounded-lg flex items-center justify-center text-2xl\'>🥐</div>';">
+                        </div>
+                        <h4 class="font-semibold text-fuchsia-700 mb-2">Clásico</h4>
+                        <div class="flex items-center justify-center gap-2">
+                            <input type="checkbox" class="cookie-select" data-price="4000" data-name="Rol de Canela Clásico">
+                            <input type="number" class="cookie-qty w-16 px-2 py-1 rounded border text-center" min="0" value="0">
+                        </div>
+                    </div>
+
+                    <!-- Rol de Canela Dulce de Leche y Nueces -->
+                    <div class="bg-white bg-opacity-50 rounded-xl p-4 text-center">
+                        <div class="text-sm font-bold text-fuchsia-600 mb-2">$4.300 ARS</div>
+                        <div class="w-20 h-20 mx-auto rounded-lg overflow-hidden shadow-md mb-3">
+                            <img src="imagenes/roloes-2-.jpg" alt="Rol de Canela Dulce de Leche y Nueces" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-yellow-300 to-amber-400 rounded-lg flex items-center justify-center text-2xl\'>🥐</div>';">
+                        </div>
+                        <h4 class="font-semibold text-fuchsia-700 mb-2">Dulce de Leche y Nueces</h4>
+                        <div class="flex items-center justify-center gap-2">
+                            <input type="checkbox" class="cookie-select" data-price="4300" data-name="Rol de Canela Dulce de Leche y Nueces">
+                            <input type="number" class="cookie-qty w-16 px-2 py-1 rounded border text-center" min="0" value="0">
+                        </div>
+                    </div>
+
+                    <!-- Rol de Canela Hot Chocolate -->
+                    <div class="bg-white bg-opacity-50 rounded-xl p-4 text-center">
+                        <div class="text-sm font-bold text-fuchsia-600 mb-2">$5.000 ARS</div>
+                        <div class="w-20 h-20 mx-auto rounded-lg overflow-hidden shadow-md mb-3">
+                            <img src="imagenes/roll de chocolate.avif" alt="Rol de Canela Hot Chocolate" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Imagen no disponible'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-orange-400 to-red-400 rounded-lg flex items-center justify-center text-2xl\'>🥐</div>';">
+                        </div>
+                        <h4 class="font-semibold text-fuchsia-700 mb-2">Hot Chocolate</h4>
+                        <div class="flex items-center justify-center gap-2">
+                            <input type="checkbox" class="cookie-select" data-price="5000" data-name="Rol de Canela Hot Chocolate">
+                            <input type="number" class="cookie-qty w-16 px-2 py-1 rounded border text-center" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pasteles de Cumpleaños -->
+        <div class="w-full max-w-4xl mx-auto mb-8">
+            <div class="form-container rounded-3xl p-8 shadow-2xl">
+                <h3 class="text-xl font-bold text-center text-fuchsia-700 mb-6">🎂 Pasteles de Cumpleaños</h3>
+                <p class="text-center text-sm text-fuchsia-500 mb-6">⏰ Pedidos con mínimo 4 días de anticipación - Precio a cotizar</p>
+                
+                <!-- Selector de Tamaño -->
+                <div class="mb-6">
+                    <h4 class="font-semibold text-fuchsia-700 mb-3">1. Selecciona el tamaño:</h4>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <label class="bg-white bg-opacity-50 rounded-xl p-4 cursor-pointer hover:bg-opacity-70 transition-all">
+                            <input type="radio" name="cakeSize" value="22" class="mb-2">
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">🎂</div>
+                                <div class="font-semibold">22 Porciones</div>
+                                <div class="text-sm text-fuchsia-600">(2 rellenos)</div>
+                            </div>
+                        </label>
+                        <label class="bg-white bg-opacity-50 rounded-xl p-4 cursor-pointer hover:bg-opacity-70 transition-all">
+                            <input type="radio" name="cakeSize" value="12" class="mb-2">
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">🧁</div>
+                                <div class="font-semibold">12 Porciones</div>
+                                <div class="text-sm text-fuchsia-600">(2 rellenos)</div>
+                            </div>
+                        </label>
+                        <label class="bg-white bg-opacity-50 rounded-xl p-4 cursor-pointer hover:bg-opacity-70 transition-all">
+                            <input type="radio" name="cakeSize" value="4" class="mb-2">
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">🍰</div>
+                                <div class="font-semibold">4 Porciones</div>
+                                <div class="text-sm text-fuchsia-600">(1 relleno)</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Selector de Bizcocho -->
+                <div class="mb-6">
+                    <h4 class="font-semibold text-fuchsia-700 mb-3">2. Tipo de bizcocho:</h4>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <label class="bg-white bg-opacity-50 rounded-xl p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                            <input type="radio" name="cakeFlavor" value="chocolate" class="mr-2">
+                            <span>🍫 Húmedo de Chocolate</span>
+                        </label>
+                        <label class="bg-white bg-opacity-50 rounded-xl p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                            <input type="radio" name="cakeFlavor" value="vainilla" class="mr-2">
+                            <span>🍦 Clásico de Vainilla</span>
+                        </label>
+                        <label class="bg-white bg-opacity-50 rounded-xl p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                            <input type="radio" name="cakeFlavor" value="limon" class="mr-2">
+                            <span>🍋 Bizcocho de Limón</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Selector de Rellenos -->
+                <div class="mb-6">
+                    <h4 class="font-semibold text-fuchsia-700 mb-3">3. Rellenos:</h4>
+                    <div id="fillingSection">
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
+                            <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                <input type="radio" name="filling1" value="crema-pastelera" class="mr-2">
+                                <span>🍮 Crema Pastelera</span>
+                            </label>
+                            <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                <input type="radio" name="filling1" value="dulce-leche" class="mr-2">
+                                <span>🍯 Dulce de Leche</span>
+                            </label>
+                            <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                <input type="radio" name="filling1" value="nutella" class="mr-2">
+                                <span>🍫 Nutella</span>
+                            </label>
+                            <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                <input type="radio" name="filling1" value="chocolate" class="mr-2">
+                                <span>🍫 Chocolate</span>
+                            </label>
+                            <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                <input type="radio" name="filling1" value="chantilli" class="mr-2">
+                                <span>🍦 Chantilli</span>
+                            </label>
+                        </div>
+                        <div id="secondFillingSection" class="hidden">
+                            <h5 class="font-semibold text-fuchsia-600 mb-3">Segundo relleno:</h5>
+                            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
+                                <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                    <input type="radio" name="filling2" value="crema-pastelera" class="mr-2">
+                                    <span>🍮 Crema Pastelera</span>
+                                </label>
+                                <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                    <input type="radio" name="filling2" value="dulce-leche" class="mr-2">
+                                    <span>🍯 Dulce de Leche</span>
+                                </label>
+                                <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                    <input type="radio" name="filling2" value="nutella" class="mr-2">
+                                    <span>🍫 Nutella</span>
+                                </label>
+                                <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                    <input type="radio" name="filling2" value="chocolate" class="mr-2">
+                                    <span>🍫 Chocolate</span>
+                                </label>
+                                <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                    <input type="radio" name="filling2" value="chantilli" class="mr-2">
+                                    <span>🍦 Chantilli</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selector de Confites -->
+                <div class="mb-6">
+                    <h4 class="font-semibold text-fuchsia-700 mb-3">4. Confites adicionales (1 por relleno):</h4>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                            <input type="radio" name="confite1" value="oreo" class="mr-2">
+                            <span>🍪 Oreo</span>
+                        </label>
+                        <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                            <input type="radio" name="confite1" value="snicker" class="mr-2">
+                            <span>🥜 Snickers</span>
+                        </label>
+                        <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                            <input type="radio" name="confite1" value="hersheys" class="mr-2">
+                            <span>🍫 Hershey's</span>
+                        </label>
+                        <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                            <input type="radio" name="confite1" value="mm" class="mr-2">
+                            <span>🌈 M&M</span>
+                        </label>
+                        <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                            <input type="radio" name="confite1" value="marshmallows" class="mr-2">
+                            <span>☁️ Marshmallows</span>
+                        </label>
+                        <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                            <input type="radio" name="confite1" value="ferrero" class="mr-2">
+                            <span>🥜 Ferrero</span>
+                        </label>
+                        <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                            <input type="radio" name="confite1" value="fruna" class="mr-2">
+                            <span>🍓 Fruna</span>
+                        </label>
+                    </div>
+                    <div id="secondConfiteSection" class="hidden mt-4">
+                        <h5 class="font-semibold text-fuchsia-600 mb-3">Confite para segundo relleno:</h5>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                <input type="radio" name="confite2" value="oreo" class="mr-2">
+                                <span>🍪 Oreo</span>
+                            </label>
+                            <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                <input type="radio" name="confite2" value="snicker" class="mr-2">
+                                <span>🥜 Snickers</span>
+                            </label>
+                            <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                <input type="radio" name="confite2" value="hersheys" class="mr-2">
+                                <span>🍫 Hershey's</span>
+                            </label>
+                            <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                <input type="radio" name="confite2" value="mm" class="mr-2">
+                                <span>🌈 M&M</span>
+                            </label>
+                            <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                <input type="radio" name="confite2" value="marshmallows" class="mr-2">
+                                <span>☁️ Marshmallows</span>
+                            </label>
+                            <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                <input type="radio" name="confite2" value="ferrero" class="mr-2">
+                                <span>🥜 Ferrero</span>
+                            </label>
+                            <label class="bg-white bg-opacity-50 rounded-lg p-3 cursor-pointer hover:bg-opacity-70 transition-all">
+                                <input type="radio" name="confite2" value="fruna" class="mr-2">
+                                <span>🍓 Fruna</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Texto del Pastel -->
+                <div class="mb-6">
+                    <h4 class="font-semibold text-fuchsia-700 mb-3">5. Texto del pastel:</h4>
+                    <textarea id="cakeText" rows="2" placeholder="Ej: Feliz Cumpleaños María" class="w-full px-4 py-3 rounded-xl border-2 border-fuchsia-200 focus:border-fuchsia-500 focus:outline-none"></textarea>
+                </div>
+
+                <!-- Fecha de Retiro del Pastel -->
+                <div class="mb-6">
+                    <h4 class="font-semibold text-fuchsia-700 mb-3">6. Fecha y hora de retiro:</h4>
+                    <input type="datetime-local" id="cakePickupDate" class="w-full px-4 py-3 rounded-xl border-2 border-fuchsia-200 focus:border-fuchsia-500 focus:outline-none">
+                    <p class="text-xs text-fuchsia-500 mt-1">Mínimo 4 días de anticipación</p>
+                </div>
+
+                <!-- Botón para agregar pastel -->
+                <div class="text-center">
+                    <button id="addCakeBtn" class="bg-gradient-to-r from-pink-500 to-purple-500 text-white font-bold py-3 px-6 rounded-full hover:from-pink-600 hover:to-purple-600 transition-all duration-300">
+                        🎂 Agregar Pastel a Cotizar
+                    </button>
+                </div>
+
+                <!-- Resumen del pastel -->
+                <div id="cakeSummary" class="hidden mt-6 p-4 bg-white bg-opacity-70 rounded-xl">
+                    <h5 class="font-semibold text-fuchsia-700 mb-2">Pastel agregado:</h5>
+                    <div id="cakeDetails" class="text-sm text-fuchsia-600"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total y Envío -->
+        <div class="w-full max-w-4xl mx-auto mb-8">
+            <div class="form-container rounded-3xl p-8 shadow-2xl text-center">
+                <h3 class="text-2xl font-bold text-fuchsia-700 mb-4">💰 Total del Pedido</h3>
+                <div class="text-4xl font-bold text-fuchsia-600 mb-4">
+                    $<span id="totalAmount">0</span> ARS
+                </div>
+                <p class="text-sm text-fuchsia-500">* Retiro en local</p>
+            </div>
+        </div>
+
+        <!-- Botón de Enviar -->
+        <div class="w-full max-w-4xl mx-auto text-center">
+            <button 
+                id="enviarPedido"
+                class="bg-gradient-to-r from-fuchsia-500 to-yellow-400 text-white font-bold py-4 px-8 rounded-full text-xl hover:from-fuchsia-600 hover:to-yellow-500 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 mx-auto"
+            >
+                📱 Enviar Pedido por WhatsApp
+            </button>
+        </div>
+
+        <!-- Firma y Redes Sociales -->
+        <div class="w-full max-w-4xl mx-auto mt-12 text-center">
+            <div class="bg-white bg-opacity-20 rounded-2xl p-6 border border-white border-opacity-30 shadow-lg">
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 text-fuchsia-700">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm">✨ Creado con amor por</span>
+                        <span class="font-bold text-fuchsia-600">Brando Suarez</span>
+                    </div>
+                    <div class="hidden md:block text-fuchsia-400">•</div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm">📱 Síguenos en Instagram:</span>
+                        <a href="https://www.instagram.com/fatfacctory?igsh=eXM0Z2g4MjJmZG84&utm_source=qr" target="_blank" class="font-bold text-fuchsia-600 hover:text-fuchsia-800 transition-colors duration-300">
+                            @FatFacctory
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div id="confirmationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="celebration-modal bg-white rounded-3xl p-12 text-center max-w-md mx-4">
+            <div class="text-6xl mb-4">🎉</div>
+            <h2 class="fun-font text-4xl font-bold text-fuchsia-600 mb-4">
+                ¡Muchísisisisisimas gracias por tu pedido!
+            </h2>
+            <p class="text-lg text-fuchsia-500 mb-4">
+                Tu pedido se ha enviado por WhatsApp. En breve te contactaremos para confirmar todos los detalles.
+            </p>
+            <p class="text-sm text-fuchsia-400 mb-6">
+                Retiro en local
+            </p>
+            <button 
+                onclick="closeModal()"
+                class="bg-gradient-to-r from-fuchsia-500 to-yellow-400 text-white font-bold py-2 px-6 rounded-full"
+            >
+                ¡Perfecto!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Configurar fecha mínima (24 horas para cookies/roles, 4 días para pasteles)
+        function setupDateInput() {
+            const now = new Date();
+            const minDate24h = new Date(now.getTime() + (24 * 60 * 60 * 1000));
+            const minDate4d = new Date(now.getTime() + (4 * 24 * 60 * 60 * 1000));
+            
+            document.getElementById('fechaEntrega').min = minDate24h.toISOString().slice(0, 16);
+            document.getElementById('cakePickupDate').min = minDate4d.toISOString().slice(0, 16);
+        }
+
+        // Calcular total
+        function calculateTotal() {
+            let total = 0;
+            
+            // CookieBox
+            const cookieBoxQty = parseInt(document.getElementById('cookieBoxQty').value) || 0;
+            if (document.getElementById('cookieBox').checked && cookieBoxQty > 0) {
+                total += 23400 * cookieBoxQty;
+            }
+            
+            // Cookies individuales y roles de canela
+            const cookieSelects = document.querySelectorAll('.cookie-select');
+            cookieSelects.forEach((checkbox, index) => {
+                const qty = parseInt(document.querySelectorAll('.cookie-qty')[index].value) || 0;
+                if (qty > 0) {
+                    checkbox.checked = true;
+                    const price = parseInt(checkbox.dataset.price);
+                    total += price * qty;
+                } else {
+                    checkbox.checked = false;
+                }
+            });
+            
+            document.getElementById('totalAmount').textContent = total.toLocaleString('es-AR');
+        }
+
+        // Generar mensaje de WhatsApp
+        function generateWhatsAppMessage() {
+            const nombre = document.getElementById('nombreCliente').value;
+            const telefono = document.getElementById('telefonoCliente').value;
+            const email = document.getElementById('emailCliente').value;
+            const fechaEntrega = document.getElementById('fechaEntrega').value;
+            const comentarios = document.getElementById('comentarios').value;
+            
+            let mensaje = `🍪 *NUEVO PEDIDO - FATTFACTORY* 🍪\n\n`;
+            mensaje += `👤 *Cliente:* ${nombre}\n`;
+            mensaje += `📱 *Teléfono:* ${telefono}\n`;
+            mensaje += `📧 *Email:* ${email}\n`;
+            mensaje += `📅 *Fecha de retiro:* ${new Date(fechaEntrega).toLocaleString('es-AR')}\n\n`;
+            
+            mensaje += `📦 *PRODUCTOS PEDIDOS:*\n`;
+            
+            // CookieBox
+            const cookieBoxQty = parseInt(document.getElementById('cookieBoxQty').value) || 0;
+            if (document.getElementById('cookieBox').checked && cookieBoxQty > 0) {
+                mensaje += `• CookieBox Especial x${cookieBoxQty} - $${(23400 * cookieBoxQty).toLocaleString('es-AR')}\n`;
+            }
+            
+            // Cookies individuales y roles de canela
+            const cookieSelects = document.querySelectorAll('.cookie-select');
+            cookieSelects.forEach((checkbox, index) => {
+                if (checkbox.checked) {
+                    const qty = parseInt(document.querySelectorAll('.cookie-qty')[index].value) || 0;
+                    if (qty > 0) {
+                        const name = checkbox.dataset.name;
+                        const price = parseInt(checkbox.dataset.price);
+                        const subtotal = price * qty;
+                        mensaje += `• ${name} x${qty} - $${subtotal.toLocaleString('es-AR')}\n`;
+                    }
+                }
+            });
+            
+            // Pastel de cumpleaños
+            if (cakeAdded) {
+                mensaje += `\n🎂 *PASTEL DE CUMPLEAÑOS (A COTIZAR):*\n`;
+                mensaje += `• Tamaño: ${cakeDetails.sizeText}\n`;
+                mensaje += `• Bizcocho: ${cakeDetails.flavorText}\n`;
+                mensaje += `• Relleno 1: ${cakeDetails.filling1Text}`;
+                if (cakeDetails.confite1Text) mensaje += ` con ${cakeDetails.confite1Text}`;
+                mensaje += `\n`;
+                if (cakeDetails.filling2Text) {
+                    mensaje += `• Relleno 2: ${cakeDetails.filling2Text}`;
+                    if (cakeDetails.confite2Text) mensaje += ` con ${cakeDetails.confite2Text}`;
+                    mensaje += `\n`;
+                }
+                mensaje += `• Texto: "${cakeDetails.text}"\n`;
+                mensaje += `• Fecha de retiro: ${new Date(cakeDetails.pickupDate).toLocaleString('es-AR')}\n`;
+            }
+            
+            const total = document.getElementById('totalAmount').textContent;
+            if (parseInt(total.replace(/\./g, '')) > 0) {
+                mensaje += `\n💰 *TOTAL PRODUCTOS CON PRECIO: $${total} ARS*\n`;
+            }
+            if (cakeAdded) {
+                mensaje += `🎂 *PASTEL: Precio a cotizar*\n`;
+            }
+            mensaje += `🏪 *Retiro en local*\n\n`;
+            
+            if (comentarios) {
+                mensaje += `📝 *Comentarios:* ${comentarios}\n\n`;
+            }
+            
+            mensaje += `¡Gracias por elegir FattFactory! 🎉`;
+            
+            return encodeURIComponent(mensaje);
+        }
+
+        // Enviar por WhatsApp
+        function sendWhatsApp() {
+            // Validar campos requeridos
+            const nombre = document.getElementById('nombreCliente').value;
+            const telefono = document.getElementById('telefonoCliente').value;
+            const email = document.getElementById('emailCliente').value;
+            const fechaEntrega = document.getElementById('fechaEntrega').value;
+            
+            if (!nombre || !telefono || !email || !fechaEntrega) {
+                alert('Por favor completa todos los campos obligatorios (*)');
+                return;
+            }
+            
+            // Validar fecha mínima de 24 horas para cookies y roles
+            const total = parseInt(document.getElementById('totalAmount').textContent.replace(/\./g, ''));
+            if (total > 0) {
+                const fechaEntregaDate = new Date(fechaEntrega);
+                const minDate24h = new Date(Date.now() + (24 * 60 * 60 * 1000));
+                
+                if (fechaEntregaDate < minDate24h) {
+                    alert('Las cookies y roles de canela requieren mínimo 24 horas de anticipación');
+                    return;
+                }
+            }
+            
+            // Verificar que hay al menos un producto seleccionado o un pastel
+            if (total === 0 && !cakeAdded) {
+                alert('Por favor selecciona al menos un producto o agrega un pastel');
+                return;
+            }
+            
+            const mensaje = generateWhatsAppMessage();
+            const numeroWhatsApp = '5491161234567'; // Reemplazar con el número real
+            const url = `https://wa.me/${numeroWhatsApp}?text=${mensaje}`;
+            
+            window.open(url, '_blank');
+            showModal();
+        }
+
+        // Mostrar modal de confirmación
+        function showModal() {
+            document.getElementById('confirmationModal').classList.remove('hidden');
+            document.getElementById('confirmationModal').classList.add('flex');
+        }
+
+        // Cerrar modal
+        function closeModal() {
+            document.getElementById('confirmationModal').classList.add('hidden');
+            document.getElementById('confirmationModal').classList.remove('flex');
+        }
+
+        // Variables globales para el pastel
+        let cakeAdded = false;
+        let cakeDetails = {};
+
+        // Manejar selección de tamaño de pastel
+        function handleCakeSizeChange() {
+            const selectedSize = document.querySelector('input[name="cakeSize"]:checked');
+            if (selectedSize) {
+                const size = selectedSize.value;
+                const secondFillingSection = document.getElementById('secondFillingSection');
+                const secondConfiteSection = document.getElementById('secondConfiteSection');
+                
+                if (size === '4') {
+                    // 4 porciones: solo 1 relleno
+                    secondFillingSection.classList.add('hidden');
+                    secondConfiteSection.classList.add('hidden');
+                    // Limpiar selecciones del segundo relleno
+                    document.querySelectorAll('input[name="filling2"]').forEach(input => input.checked = false);
+                    document.querySelectorAll('input[name="confite2"]').forEach(input => input.checked = false);
+                } else {
+                    // 12 y 22 porciones: 2 rellenos
+                    secondFillingSection.classList.remove('hidden');
+                    secondConfiteSection.classList.remove('hidden');
+                }
+            }
+        }
+
+        // Agregar pastel
+        function addCake() {
+            const size = document.querySelector('input[name="cakeSize"]:checked');
+            const flavor = document.querySelector('input[name="cakeFlavor"]:checked');
+            const filling1 = document.querySelector('input[name="filling1"]:checked');
+            const filling2 = document.querySelector('input[name="filling2"]:checked');
+            const confite1 = document.querySelector('input[name="confite1"]:checked');
+            const confite2 = document.querySelector('input[name="confite2"]:checked');
+            const cakeText = document.getElementById('cakeText').value;
+            const pickupDate = document.getElementById('cakePickupDate').value;
+
+            // Validaciones
+            if (!size || !flavor || !filling1 || !cakeText || !pickupDate) {
+                alert('Por favor completa todos los campos obligatorios del pastel');
+                return;
+            }
+
+            if ((size.value === '12' || size.value === '22') && !filling2) {
+                alert('Este tamaño de pastel requiere 2 rellenos');
+                return;
+            }
+
+            // Validar fecha mínima de 4 días para pasteles
+            const pickupDateTime = new Date(pickupDate);
+            const minDate4d = new Date(Date.now() + (4 * 24 * 60 * 60 * 1000));
+            
+            if (pickupDateTime < minDate4d) {
+                alert('Los pasteles requieren mínimo 4 días de anticipación');
+                return;
+            }
+
+            // Guardar detalles del pastel
+            cakeDetails = {
+                size: size.value,
+                sizeText: size.parentElement.querySelector('.font-semibold').textContent,
+                flavor: flavor.value,
+                flavorText: flavor.parentElement.textContent.trim(),
+                filling1: filling1.value,
+                filling1Text: filling1.parentElement.textContent.trim(),
+                filling2: filling2 ? filling2.value : null,
+                filling2Text: filling2 ? filling2.parentElement.textContent.trim() : null,
+                confite1: confite1 ? confite1.value : null,
+                confite1Text: confite1 ? confite1.parentElement.textContent.trim() : null,
+                confite2: confite2 ? confite2.value : null,
+                confite2Text: confite2 ? confite2.parentElement.textContent.trim() : null,
+                text: cakeText,
+                pickupDate: pickupDate
+            };
+
+            // Mostrar resumen
+            let summary = `${cakeDetails.sizeText} - ${cakeDetails.flavorText}<br>`;
+            summary += `Relleno 1: ${cakeDetails.filling1Text}`;
+            if (cakeDetails.confite1Text) summary += ` con ${cakeDetails.confite1Text}`;
+            if (cakeDetails.filling2Text) {
+                summary += `<br>Relleno 2: ${cakeDetails.filling2Text}`;
+                if (cakeDetails.confite2Text) summary += ` con ${cakeDetails.confite2Text}`;
+            }
+            summary += `<br>Texto: "${cakeDetails.text}"`;
+            summary += `<br>Retiro: ${new Date(cakeDetails.pickupDate).toLocaleString('es-AR')}`;
+
+            document.getElementById('cakeDetails').innerHTML = summary;
+            document.getElementById('cakeSummary').classList.remove('hidden');
+            
+            cakeAdded = true;
+            alert('¡Pastel agregado! Se incluirá en tu pedido para cotización.');
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            setupDateInput();
+            
+            // Listeners para cálculo automático
+            document.getElementById('cookieBox').addEventListener('change', calculateTotal);
+            document.getElementById('cookieBoxQty').addEventListener('input', calculateTotal);
+            
+            document.querySelectorAll('.cookie-select').forEach(checkbox => {
+                checkbox.addEventListener('change', calculateTotal);
+            });
+            
+            document.querySelectorAll('.cookie-qty').forEach(input => {
+                input.addEventListener('input', calculateTotal);
+            });
+
+            // Listeners para pasteles
+            document.querySelectorAll('input[name="cakeSize"]').forEach(radio => {
+                radio.addEventListener('change', handleCakeSizeChange);
+            });
+
+            document.getElementById('addCakeBtn').addEventListener('click', addCake);
+            
+            // Listener para enviar pedido
+            document.getElementById('enviarPedido').addEventListener('click', sendWhatsApp);
+            
+            // Cerrar modal al hacer clic fuera
+            document.getElementById('confirmationModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97688be002d1758b',t:'MTc1NjQzMzc4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
